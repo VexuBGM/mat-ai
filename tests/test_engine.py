@@ -59,3 +59,46 @@ def test_multiply_dimension_mismatch():
     b = engine.to_matrix([[5, 6, 7]])
     with pytest.raises(engine.MatrixEngineError):
         engine.multiply(a, b)
+def test_to_matrix_empty_raises():
+    with pytest.raises(engine.MatrixEngineError):
+        engine.to_matrix([[]])
+
+
+def test_determinant_zero_returns_zero():
+    matrix = engine.to_matrix([[1, 1], [1, 1]])
+    result = engine.determinant(matrix)
+    assert result == 0.0
+
+
+def test_inverse_non_singular():
+    matrix = engine.to_matrix([[1, 2], [3, 4]])
+    result = engine.inverse(matrix)
+    expected = np.array([[-2.0, 1.0], [1.5, -0.5]])
+    assert np.allclose(result, expected)
+
+
+def test_subtract():
+    a = engine.to_matrix([[1, 2], [3, 4]])
+    b = engine.to_matrix([[5, 6], [7, 8]])
+    result = engine.subtract(a, b)
+    expected = np.array([[-4, -4], [-4, -4]])
+    assert np.array_equal(result, expected)
+
+
+def test_subtract_shape_validation():
+    a = engine.to_matrix([[1, 2]])
+    b = engine.to_matrix([[1, 2], [3, 4]])
+    with pytest.raises(engine.MatrixEngineError):
+        engine.subtract(a, b)
+
+
+def test_determinant_non_square_raises():
+    matrix = engine.to_matrix([[1, 2, 3], [4, 5, 6]])  # 2x3
+    with pytest.raises(engine.MatrixEngineError):
+        engine.determinant(matrix)
+
+
+def test_inverse_non_square_raises():
+    matrix = engine.to_matrix([[1, 2, 3], [4, 5, 6]])  # 2x3
+    with pytest.raises(engine.MatrixEngineError):
+        engine.inverse(matrix)

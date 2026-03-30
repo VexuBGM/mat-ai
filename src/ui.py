@@ -364,6 +364,7 @@ class MatrixCalculatorWindow(QMainWindow):
         self.result_table.clearContents()
         self.result_table.setRowCount(1)
         self.result_table.setColumnCount(1)
+        self.result_table.setItem(0, 0, QTableWidgetItem("N/A"))
         self.result_value_label.setText("Matrix result will appear below.")
         self.show_success("All inputs and results cleared")
 
@@ -390,3 +391,5 @@ class MatrixCalculatorWindow(QMainWindow):
             self.show_success(success_message)
         except engine.MatrixEngineError as exc:
             self.show_error(str(exc))
+
+
